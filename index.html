@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Jansuraksha AI – Scam Message Detector</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+    <div class="app-container">
+        <header class="top-bar">
+            <div class="logo">Jansuraksha<span>AI</span></div>
+            <div class="tagline">Protecting citizens from digital frauds</div>
+        </header>
+
+        <main class="main-grid">
+            <!-- Left: Problem & About -->
+            <section class="info-card">
+                <h1>AI-Powered Scam Message Detection</h1>
+                <p class="subtitle">
+                    Jansuraksha AI analyses SMS / email / WhatsApp-like text and predicts
+                    whether it is <strong>Fraud</strong> or <strong>Genuine</strong> using a
+                    machine-learning model.
+                </p>
+
+                <div class="details">
+                    <h2>Problem Statement</h2>
+                    <p>
+                        Citizens regularly receive fake messages about lotteries, KYC, OTP,
+                        jobs and payments. Many people, especially students and elders, are
+                        not able to differentiate between <strong>real</strong> and
+                        <strong>fraud</strong> messages, which leads to financial and data
+                        loss.
+                    </p>
+
+                    <h2>AI Model Used</h2>
+                    <p>
+                        We use a <strong>Logistic Regression</strong> classifier with
+                        <strong>TF-IDF (Term Frequency – Inverse Document Frequency)</strong>
+                        features for text classification.
+                    </p>
+
+                    <h2>Dataset Used</h2>
+                    <p>
+                        A custom curated dataset of <strong>citizen-relevant messages</strong>
+                        labelled as <code>1 = Fraud</code> and <code>0 = Genuine</code>, such as:
+                    </p>
+                    <ul class="example-list">
+                        <li>Lottery / prize &amp; phishing links</li>
+                        <li>KYC / bank account suspension &amp; OTP asking</li>
+                        <li>Fake job offers and work-from-home scams</li>
+                        <li>Normal transactional and reminder messages (non-fraud)</li>
+                    </ul>
+
+                    <p class="note">
+                        The model and TF-IDF vectorizer are trained offline using
+                        <code>scikit-learn</code> and loaded in this web app via Flask.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Right: Live Demo -->
+            <section class="demo-card">
+                <h2>Try Jansuraksha AI</h2>
+                <p class="subtitle">
+                    Paste any suspicious message and let the model classify it.
+                </p>
+
+                <form id="predict-form">
+                    <label for="message">Enter message text</label>
+                    <textarea id="message" rows="6" placeholder="Example: Dear customer, your bank account will be blocked. Click this link and share OTP to continue..."></textarea>
+
+                    <button type="submit" id="analyze-btn">Analyze Message</button>
+                </form>
+
+                <div id="status" class="status hidden">Sending to AI model…</div>
+
+                <div id="result-card" class="result-card hidden">
+                    <div id="prediction-label" class="prediction-label"></div>
+                    <div id="confidence" class="confidence"></div>
+                    <p id="explanation" class="explanation"></p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            Made with ❤️ for citizen safety – Jansuraksha AI
+        </footer>
+    </div>
+
+    <script src="/script.js"></script>
+</body>
+</html>
